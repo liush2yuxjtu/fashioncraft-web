@@ -1,0 +1,72 @@
+name: Website (GitHub Pages)
+
+# Builds fashioncraft.design from site/src with the latest verified release and deploys it
+# to GitHub Pages. Enable it once under Settings > Pages > Source: GitHub Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/build-site.py'
+      - 'scripts/test-site.py'
+      - '.github/workflows/pages.yml'
+  schedule:
+    # Periodic reconciliation in case a manual dispatch after a release was skipped.
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One production deploy at a time; never cancel a deploy that has started.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the site generator
+        run: python3 scripts/test-site.py
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # --fetch-latest promotes the latest release only if every package, checksum and
+      # (from v0.2.7) update.json entry validates. Otherwise it keeps the deployed record,
+      # or the verified v0.2.6 baseline on the first deploy, and prints a warning. If the
+      # deployed record cannot be read and the sync fails, the build stops and the live
+      # site stays as it is.
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/build-site.py
+          --out dist-site
+          --fetch-latest
+          --base-url "${{ vars.SITE_BASE_URL || 'https://fashioncraft.design' }}"
+          --deployed-record "${{ steps.pages.outputs.base_url }}/release.json"
+
+      - name: Check the built site
+        run: python3 scripts/test-site.py --site dist-site --base-url "${{ vars.SITE_BASE_URL || 'https://fashioncraft.design' }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

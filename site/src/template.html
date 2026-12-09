@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="{{ lang }}" data-live-release="{{ live_release }}" data-repo="{{ repo }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ a.meta.title }}</title>
+<meta name="description" content="{{ a.meta.description }}">
+<link rel="canonical" href="{{ canonical }}">
+{{ hreflang_links }}
+<meta name="theme-color" content="#efe9dc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FashionCraft">
+<meta property="og:title" content="{{ a.meta.title }}">
+<meta property="og:description" content="{{ a.meta.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="{{ og_locale }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="{{ a.meta.og_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="128x128" href="{{ root }}assets/fashioncraft-icon-128.png">
+<link rel="apple-touch-icon" href="{{ root }}assets/fashioncraft-icon-256.png">
+<link rel="stylesheet" href="{{ root }}assets/style.css?v={{ asset_version }}">
+<script src="{{ root }}assets/app.js?v={{ asset_version }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t.nav.skip }}</a>
+
+<header class="top">
+ <div class="wrap top-in">
+  <a class="brand" href="./" aria-label="FashionCraft">
+   <img src="{{ root }}assets/fashioncraft-icon-128.png" width="30" height="30" alt="">
+   <span class="wm">FashionCraft</span>
+   <span class="ver"><span data-release-tag>{{ release_tag }}</span> {{ t.nav.alpha }}</span>
+  </a>
+  <nav class="sections" aria-label="{{ a.nav.primary }}">
+   <a href="#capabilities">{{ t.nav.capabilities }}</a>
+   <a href="#demo">{{ t.nav.demo }}</a>
+   <a href="#download">{{ t.nav.download }}</a>
+   <a href="#support">{{ t.nav.support }}</a>
+  </nav>
+  <nav class="langs" aria-label="{{ a.nav.language }}">
+{{ lang_links }}
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <p class="eyebrow"><svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><path d="M1 4h28" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3.5" stroke-linecap="round"/></svg>{{ t.hero.eyebrow }}</p>
+   <h1 id="hero-title">{{ t.hero.title_a }}<br><em>{{ t.hero.title_b }}</em></h1>
+   <p class="lede">{{ t.hero.lede }}</p>
+   <p class="hero-ctas">
+    <a class="btn btn-ink hero-dl" href="#download">{{ t.hero.download }} <span class="mono" data-release-tag>{{ release_tag }}</span></a>
+    <a class="btn btn-line" href="{{ links.source }}">{{ t.hero.source }}</a>
+    <span class="mit" aria-label="MIT license"><span>LICENSE</span><span>MIT</span></span>
+   </p>
+
+   <div class="quick" data-quick hidden>
+    <div class="quick-os">
+     <p class="det"><i aria-hidden="true"></i>{{ t.quick.detected }} <b data-quick-detected>—</b></p>
+     <div class="osseg" role="group" aria-label="{{ a.quick.platform }}">
+      <button type="button" data-os="windows" aria-pressed="true">Windows</button>
+      <button type="button" data-os="macos" aria-pressed="false">macOS</button>
+      <button type="button" data-os="linux" aria-pressed="false">Linux</button>
+     </div>
+    </div>
+    <div class="dlrow">
+     <a class="dlb" data-quick-link data-asset="windows-x64.msi" href="{{ quick_default_url }}">
+      <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12"/></svg></span>
+      <span><b data-quick-title>{{ quick_default_title }}</b><small><span data-quick-size>{{ quick_default_size }}</span> · <span data-quick-name>{{ quick_default_name }}</span></small></span>
+     </a>
+     <div class="vars" role="group" aria-label="{{ a.quick.packages }}" data-quick-vars></div>
+    </div>
+    <div class="integ">
+     <div class="irow"><span class="h">SHA-256</span><code data-quick-sha id="quick-sha">{{ quick_default_sha }}</code><button type="button" class="copy" data-copy-target="quick-sha">{{ t.dl.copy }}</button></div>
+     <div class="cmd"><span>{{ t.quick.verify }}</span><code data-quick-cmd id="quick-cmd">{{ quick_default_cmd }}</code><button type="button" class="copy" data-copy-target="quick-cmd">{{ t.dl.copy }}</button></div>
+     <p class="unsigned"><a href="#first-launch">{{ t.quick.unsigned }}</a> · <a href="#verify">{{ t.dl.how }}</a></p>
+    </div>
+   </div>
+  </div>
+
+  <figure class="hero-media" id="demo-hero">
+   <a class="vid" href="{{ video_hero_url }}" rel="noopener">
+    <img src="{{ root }}assets/{{ video_hero_poster }}" width="1280" height="720" alt="{{ a.video.hero_alt }}" fetchpriority="high">
+    <span class="play" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 26 28"><path d="M5 3l18 11L5 25z" fill="#efe9dc"/></svg></span>
+    <span class="vcap"><i>{{ video_hero_duration }}</i>{{ t.video.hero_caption }}</span>
+   </a>
+   <figcaption><a href="{{ video_hero_url }}" rel="noopener">{{ t.video.watch }}</a> <span class="muted">({{ t.video.external }})</span></figcaption>
+  </figure>
+ </section>
+
+ <section class="caps wrap" id="capabilities" aria-labelledby="cap-title">
+  <h2 id="cap-title" class="stitch">{{ t.cap.title }}</h2>
+  <ul class="cap-list">
+   <li><strong>{{ t.cap.draft_t }}</strong> {{ t.cap.draft_d }}</li>
+   <li><strong>{{ t.cap.drape_t }}</strong> {{ t.cap.drape_d }}</li>
+   <li><strong>{{ t.cap.export_t }}</strong> {{ t.cap.export_d }}</li>
+   <li><strong>{{ t.cap.assistant_t }}</strong> {{ t.cap.assistant_d }}</li>
+  </ul>
+
+  <div class="scap" data-tabs>
+   <div class="scap-h">
+    <h3>{{ t.cap.proof }}</h3>
+    <div class="tabs" role="tablist" aria-label="{{ a.cap.tabs }}" hidden>
+     <button type="button" role="tab" id="tab-cad" aria-controls="panel-cad" data-tab="cad">{{ t.tab.cad }}</button>
+     <button type="button" role="tab" id="tab-ogc" aria-controls="panel-ogc" data-tab="ogc">{{ t.tab.ogc }}</button>
+     <button type="button" role="tab" id="tab-comfort" aria-controls="panel-comfort" data-tab="comfort">{{ t.tab.comfort }}</button>
+     <button type="button" role="tab" id="tab-spec" aria-controls="panel-spec" data-tab="spec">{{ t.tab.spec }}</button>
+     <button type="button" role="tab" id="tab-rig" aria-controls="panel-rig" data-tab="rig">{{ t.tab.rig }}</button>
+    </div>
+   </div>
+
+   <article class="panel" id="panel-cad" data-panel="cad">
+    <div class="pv"><svg viewBox="0 0 236 132" fill="none" aria-hidden="true"><path d="M20 16h62l4 34q2 14 14 17l-7 52H28l-6-52z" fill="rgba(221,44,206,.08)" stroke="#0b0b0c" stroke-width="1.2"/><path d="M14 10h74l5 39q2 11 15 14l-8 62H22l-8-62z" stroke="rgba(11,11,12,.3)" stroke-dasharray="3 3"/><path d="M128 14h70l4 38q3 14 16 18l-8 50h-68l-8-54z" fill="rgba(63,110,140,.08)" stroke="#0b0b0c" stroke-width="1.2"/><path d="M22 67l6 52M134 66l8 54" stroke="#dd2cce" stroke-width="2.6" stroke-linecap="round"/><path d="M52 30v74M48 36l4-6 4 6M48 98l4 6 4-6M166 28v76M162 34l4-6 4 6M162 98l4 6 4-6" stroke="#3f6e8c"/></svg></div>
+    <div>
+     <p class="ptab">{{ t.tab.cad }}</p>
+     <h4>{{ t.p.cad.t }}</h4>
+     <p>{{ t.p.cad.d }}</p>
+     <p class="pchips"><span>DXF-AAMA</span><span>DXF-ASTM D6673</span><span>POM + .rul</span><span>1:1 PDF</span><span>{{ t.p.chip.seamlen }}</span></p>
+    </div>
+   </article>
+
+   <article class="panel" id="panel-ogc" data-panel="ogc">
+    <div class="pv pv-shot"><img src="{{ root }}assets/fashioncraft-workspace.jpg" width="1280" height="720" alt="" loading="lazy"></div>
+    <div>
+     <p class="ptab">{{ t.tab.ogc }}</p>
+     <h4>{{ t.p.ogc.t }}</h4>
+     <p>{{ t.p.ogc.d }}</p>
+     <p class="pchips"><span>VBD + OGC</span><span>{{ t.p.chip.gpu }}</span><span>{{ t.p.chip.contact }}</span><span>{{ t.p.chip.takes }}</span></p>
+    </div>
+   </article>
+
+   <article class="panel" id="panel-comfort" data-panel="comfort">
+    <div class="pv pv-dark"><svg viewBox="0 0 236 132" aria-hidden="true"><defs><radialGradient id="ia"><stop offset="0" stop-color="#d63a3a" stop-opacity=".95"/><stop offset="1" stop-color="#d63a3a" stop-opacity="0"/></radialGradient><radialGradient id="ib"><stop offset="0" stop-color="#e9c86a" stop-opacity=".9"/><stop offset="1" stop-color="#e9c86a" stop-opacity="0"/></radialGradient><radialGradient id="ic"><stop offset="0" stop-color="#2f7d8c" stop-opacity=".85"/><stop offset="1" stop-color="#2f7d8c" stop-opacity="0"/></radialGradient></defs><g transform="translate(70 4) scale(.48)"><path d="M98 28c9 0 15 7 15 17s-6 18-15 18-15-8-15-18 6-17 15-17zM86 64h24l26 10 8 52 10 44-10 2-14-42-4 2 2 36 8 98h-16l-10-92h-4l-10 92H74l8-98 2-36-4-2-14 42-10-2 10-44 8-52z" fill="#2c2a2e" stroke="rgba(239,233,220,.25)" stroke-width="2"/><ellipse cx="98" cy="132" rx="28" ry="10" fill="url(#ia)"/><ellipse cx="74" cy="80" rx="14" ry="10" fill="url(#ib)"/><ellipse cx="122" cy="80" rx="14" ry="10" fill="url(#ib)"/><ellipse cx="98" cy="154" rx="28" ry="10" fill="url(#ib)"/><ellipse cx="98" cy="102" rx="24" ry="12" fill="url(#ic)"/></g><text x="152" y="70" font-family="ui-monospace,monospace" font-size="9" fill="#efe9dc">Alt + 8</text><text x="152" y="84" font-family="ui-monospace,monospace" font-size="9" fill="#b3ab9c">9 zones</text></svg></div>
+    <div>
+     <p class="ptab">{{ t.tab.comfort }}</p>
+     <h4>{{ t.p.comfort.t }}</h4>
+     <p>{{ t.p.comfort.d }}</p>
+     <p class="pchips"><span>Alt+8</span><span>{{ t.p.chip.zones }}</span><span>{{ t.p.chip.attrib }}</span><span>{{ t.p.chip.maps }}</span></p>
+    </div>
+   </article>
+
+   <article class="panel" id="panel-spec" data-panel="spec">
+    <div class="pv pv-dark pv-code"><pre>{ <span class="k">"kind"</span>: <span class="s">"dress"</span>,
+  <span class="k">"silhouette"</span>: <span class="s">"a-line"</span>,
+  <span class="k">"length_cm"</span>: <span class="n">104</span>,
+  <span class="k">"neckline"</span>: <span class="s">"v"</span>,
+  <span class="k">"fabric"</span>: <span class="s">"crepe"</span> }
+<span class="c">→ draft · sew · simulate · check</span></pre></div>
+    <div>
+     <p class="ptab">{{ t.tab.spec }}</p>
+     <h4>{{ t.p.spec.t }}</h4>
+     <p>{{ t.p.spec.d }}</p>
+     <p class="pchips"><span>Claude Code</span><span>Codex (ChatGPT)</span><span>Gemini CLI</span><span>Antigravity</span><span>{{ t.p.chip.apikey }}</span><span>{{ t.p.chip.local }}</span></p>
+    </div>
+   </article>
+
+   <article class="panel" id="panel-rig" data-panel="rig">
+    <div class="pv"><svg viewBox="0 0 236 132" fill="none" aria-hidden="true"><g transform="translate(20 8) scale(.55)" stroke="#4a463f" stroke-width="2" stroke-linecap="round"><path d="M66 22v70M66 40l-26 6-12 40-6 34M66 40l26 6 12 40 6 34M66 92l-16 4-4 52 2 52M66 92l16 4 4 52-2 52"/><circle cx="66" cy="12" r="10"/></g><g fill="#dd2cce"><circle cx="56" cy="20" r="2.2"/><circle cx="56" cy="30" r="2.2"/><circle cx="56" cy="58" r="2.4"/><circle cx="42" cy="33" r="2"/><circle cx="71" cy="33" r="2"/><circle cx="35" cy="55" r="2"/><circle cx="77" cy="55" r="2"/><circle cx="47" cy="61" r="2"/><circle cx="65" cy="61" r="2"/><circle cx="45" cy="89" r="2"/><circle cx="67" cy="89" r="2"/></g><g font-family="ui-monospace,monospace" font-size="9.5" fill="#2c2a2e"><text x="110" y="30">glTF / GLB</text><text x="110" y="48">FBX</text><text x="110" y="66">USD / USDZ</text><text x="110" y="84">Alembic</text><text x="110" y="102">PC2 · MDD</text></g><path d="M104 36h110M104 54h110M104 72h110M104 90h110" stroke="rgba(11,11,12,.12)"/></svg></div>
+    <div>
+     <p class="ptab">{{ t.tab.rig }}</p>
+     <h4>{{ t.p.rig.t }}</h4>
+     <p>{{ t.p.rig.d }}</p>
+     <p class="pchips"><span>{{ t.p.chip.bones }}</span><span>{{ t.p.chip.weights }}</span><span>{{ t.p.chip.bvh }}</span><span>{{ t.p.chip.maps2 }}</span></p>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section class="demos wrap" id="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title" class="stitch">{{ t.demo.title }}</h2>
+  <div class="demo-grid">
+{{ demo_cards }}
+  </div>
+ </section>
+
+ <section class="download wrap" id="download" aria-labelledby="dl-title">
+  <h2 id="dl-title" class="stitch">{{ dl_title }}</h2>
+  <p class="alpha-note"><span class="tag">ALPHA</span> {{ t.dl.alpha }}</p>
+  <div class="os-grid">
+{{ os_cards }}
+  </div>
+  <p class="verify-line">{{ dl_verify_text }}</p>
+  <p class="rel-links"><a href="#verify">{{ t.dl.how }}</a> · <a data-release-notes href="{{ release_notes }}">{{ t.dl.notes }}</a> · <a href="{{ links.releases }}">{{ t.dl.all }}</a></p>
+
+  <div class="dl-more">
+   <section class="note-card" id="first-launch" aria-labelledby="fl-title">
+    <h3 id="fl-title">{{ t.unsigned.title }}</h3>
+    <p>{{ t.unsigned.text }}</p>
+    <ul>
+     <li>{{ t.unsigned.windows }}</li>
+     <li>{{ t.unsigned.macos }}</li>
+    </ul>
+    <p class="muted">{{ t.unsigned.software }}</p>
+   </section>
+
+   <section class="note-card" id="verify" aria-labelledby="verify-title">
+    <h3 id="verify-title">{{ t.verify.title }}</h3>
+    <p>{{ verify_intro }}</p>
+    <dl class="cmds">
+     <dt>Windows (PowerShell)</dt>
+     <dd><code>Get-FileHash -Algorithm SHA256 -LiteralPath '.\<span data-asset-name="windows-x64.msi">{{ name_msi }}</span>'</code></dd>
+     <dt>macOS</dt>
+     <dd><code>shasum -a 256 "<span data-asset-name="macos-universal.dmg">{{ name_dmg }}</span>"</code></dd>
+     <dt>Linux</dt>
+     <dd><code>sha256sum "<span data-asset-name="linux-x86_64.AppImage">{{ name_appimage }}</span>"</code></dd>
+    </dl>
+    <p>{{ t.verify.compare }}</p>
+    <p class="muted">{{ t.verify.trust }}</p>
+   </section>
+  </div>
+ </section>
+
+ <section class="support" id="support" aria-labelledby="support-title">
+  <div class="wrap support-in">
+   <div class="support-copy">
+    <h2 id="support-title">{{ t.support.title }}</h2>
+    <p>{{ t.support.text }}</p>
+    <p class="never">{{ t.support.never }}</p>
+    <p class="fund-links">
+{{ sponsor_link }}{{ kofi_link }}     <a class="cta cta-line" href="{{ links.issues }}">{{ t.support.issue }}</a>
+    </p>
+{{ funding_notes }}
+   </div>
+
+{{ fuel_widget }}
+  </div>
+ </section>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-in">
+  <p><img src="{{ root }}assets/fashioncraft-icon-128.png" width="22" height="22" alt=""> {{ t.footer.license }}</p>
+  <p class="muted">{{ t.footer.assistant }}</p>
+  <p class="foot-links"><a href="{{ links.source }}">{{ t.footer.source }}</a> · <a href="{{ links.releases }}">{{ t.footer.releases }}</a> · <a href="{{ links.issues }}">{{ t.footer.issues }}</a> · <a href="{{ links.license }}">MIT</a></p>
+  <nav class="langs langs-foot" aria-label="{{ a.nav.language }}">
+{{ lang_links }}
+  </nav>
+ </div>
+</footer>
+
+<div class="i18n" hidden
+ data-copy="{{ a.dl.copy }}" data-copied="{{ a.dl.copied }}" data-copy-failed="{{ a.dl.copy_failed }}"
+ data-see-sums="{{ a.dl.see_sums }}" data-download-for="{{ a.quick.download_for }}"
+{{ variant_labels }}></div>
+</body>
+</html>

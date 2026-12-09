@@ -1,0 +1,28 @@
+{
+  "repo": "opopina/fashioncraft",
+  "base_url": "https://fashioncraft.design",
+  "locales": [
+    { "code": "en", "lang": "en", "hreflang": "en", "path": "", "label": "English" },
+    { "code": "es", "lang": "es", "hreflang": "es", "path": "es/", "label": "Español" },
+    { "code": "zh-hans", "lang": "zh-Hans", "hreflang": "zh-Hans", "path": "zh-hans/", "label": "简体中文" }
+  ],
+  "default_locale": "en",
+  "links": {
+    "source": "https://github.com/opopina/fashioncraft",
+    "releases": "https://github.com/opopina/fashioncraft/releases",
+    "issues": "https://github.com/opopina/fashioncraft/issues",
+    "license": "https://github.com/opopina/fashioncraft/blob/main/LICENSE",
+    "appimage_catalog": "https://appimage.github.io/FashionCraft/",
+    "github_sponsors": "https://github.com/sponsors/opopina",
+    "kofi": null
+  },
+  "funding_notes": {
+    "github_sponsors_active": false,
+    "kofi_verified": false
+  },
+  "videos": {
+    "hero": { "id": "_x4w-mmZuvw", "poster": "fashioncraft-workspace.jpg", "duration": "0:50" },
+    "cargo": { "id": "ugbX1SzTV9I", "poster": "cargo-promo-poster.jpg", "duration": "0:47" },
+    "vest": { "id": "V25IB4gy7MY", "poster": "vest-demo-poster.jpg", "duration": "2:33" }
+  }
+}

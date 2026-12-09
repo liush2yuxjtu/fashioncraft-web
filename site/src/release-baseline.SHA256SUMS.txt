@@ -1,0 +1,5 @@
+55cc6c649703065c714a181bf700c84a941cd2124732318e2a83179294ddd726  fashioncraft-0.2.6-linux-x86_64.AppImage
+977fbe63683b592bfbf1bda888b157b34bac9c5c9370e24754c29ffdd1889985  fashioncraft-0.2.6-linux-x86_64.tar.gz
+0d506bb64d43d9001df22a57722200590499d40d77ec3329ee1ae977fe0358a0  fashioncraft-0.2.6-macos-universal.dmg
+1fde75dab2ac7ce01725074afdf269fc9cb8ddc870e4f8245014a773c3df10fb  fashioncraft-0.2.6-windows-x64-portable.zip
+00b62e190106d4200a93fd9817a3cf924f744adde07deff9cbb3745e8a2011ed  fashioncraft-0.2.6-windows-x64.msi

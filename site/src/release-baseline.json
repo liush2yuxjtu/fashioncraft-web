@@ -1,0 +1,51 @@
+{
+  "_comment": "Verified v0.2.6 baseline. Package hashes come from the release's SHA256SUMS.txt (kept beside this file) and match the GitHub REST API asset digests checked on 2026-12-04 (UTC). The SHA256SUMS.txt entry's own hash is the API digest of that file. Regenerate only from a published release; see site/README.md.",
+  "tag": "v0.2.6",
+  "version": "0.2.6",
+  "notes_url": "https://github.com/opopina/fashioncraft/releases/tag/v0.2.6",
+  "published_at": "2026-12-03T17:44:25Z",
+  "assets": [
+    {
+      "key": "windows-x64.msi",
+      "name": "fashioncraft-0.2.6-windows-x64.msi",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/fashioncraft-0.2.6-windows-x64.msi",
+      "size": 37715968,
+      "sha256": "00b62e190106d4200a93fd9817a3cf924f744adde07deff9cbb3745e8a2011ed"
+    },
+    {
+      "key": "windows-x64-portable.zip",
+      "name": "fashioncraft-0.2.6-windows-x64-portable.zip",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/fashioncraft-0.2.6-windows-x64-portable.zip",
+      "size": 41801549,
+      "sha256": "1fde75dab2ac7ce01725074afdf269fc9cb8ddc870e4f8245014a773c3df10fb"
+    },
+    {
+      "key": "macos-universal.dmg",
+      "name": "fashioncraft-0.2.6-macos-universal.dmg",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/fashioncraft-0.2.6-macos-universal.dmg",
+      "size": 89192320,
+      "sha256": "0d506bb64d43d9001df22a57722200590499d40d77ec3329ee1ae977fe0358a0"
+    },
+    {
+      "key": "linux-x86_64.AppImage",
+      "name": "fashioncraft-0.2.6-linux-x86_64.AppImage",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/fashioncraft-0.2.6-linux-x86_64.AppImage",
+      "size": 41777656,
+      "sha256": "55cc6c649703065c714a181bf700c84a941cd2124732318e2a83179294ddd726"
+    },
+    {
+      "key": "linux-x86_64.tar.gz",
+      "name": "fashioncraft-0.2.6-linux-x86_64.tar.gz",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/fashioncraft-0.2.6-linux-x86_64.tar.gz",
+      "size": 42702203,
+      "sha256": "977fbe63683b592bfbf1bda888b157b34bac9c5c9370e24754c29ffdd1889985"
+    },
+    {
+      "key": "SHA256SUMS.txt",
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/opopina/fashioncraft/releases/download/v0.2.6/SHA256SUMS.txt",
+      "size": 528,
+      "sha256": "3fa81e28a6bb971312c35bf3a35e1fe2941d5998b434d7209625523e34494e2b"
+    }
+  ]
+}

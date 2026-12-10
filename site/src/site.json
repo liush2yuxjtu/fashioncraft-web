@@ -14,11 +14,11 @@
     "license": "https://github.com/opopina/fashioncraft/blob/main/LICENSE",
     "appimage_catalog": "https://appimage.github.io/FashionCraft/",
     "github_sponsors": "https://github.com/sponsors/opopina",
-    "kofi": null
+    "kofi": "https://ko-fi.com/fashioncraft"
   },
   "funding_notes": {
     "github_sponsors_active": false,
-    "kofi_verified": false
+    "kofi_verified": true
   },
   "videos": {
     "hero": { "id": "_x4w-mmZuvw", "poster": "fashioncraft-workspace.jpg", "duration": "0:50" },

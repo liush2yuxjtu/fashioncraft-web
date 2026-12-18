@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FashionCraft WASM — Minimal Browser Example</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; color: #181c24; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+    button, select { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+    button.primary { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; overflow: auto; font-size: 12.5px; }
+    #svg-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff; min-height: 220px; }
+    #svg-box svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <h1>FashionCraft WASM Minimal Example</h1>
+  <p>Serve the repository root (<code>python3 -m http.server 8080</code>) after running <code>./scripts/build-wasm.sh --target web</code>, then open <code>/examples/browser-minimal/</code>.</p>
+  <div class="row">
+    <select id="preset"></select>
+    <button id="btn-step" class="primary" disabled>Run +6 VBD steps</button>
+    <button id="btn-reset" disabled>Reset</button>
+    <span id="status">Loading WebAssembly…</span>
+  </div>
+  <pre id="metrics">Initializing…</pre>
+  <div id="svg-box"></div>
+
+  <script type="module">
+    import init, { DrapeSession, listPresetsJson, version } from "../../web/pkg/fashioncraft_wasm.js";
+
+    const elPreset = document.getElementById("preset");
+    const elStep = document.getElementById("btn-step");
+    const elReset = document.getElementById("btn-reset");
+    const elStatus = document.getElementById("status");
+    const elMetrics = document.getElementById("metrics");
+    const elSvg = document.getElementById("svg-box");
+
+    let session = null;
+    let presets = [];
+
+    function loadPreset(id) {
+      const preset = presets.find((p) => p.id === id) || presets[0];
+      if (!preset) return;
+      if (session) session.free();
+      const body = JSON.stringify({ mode: "mannequin", gender: 0.0, height_cm: 168, weight: 0.5 });
+      session = DrapeSession.fromSpec(JSON.stringify(preset.spec), body, null);
+      elSvg.innerHTML = session.patternSvg();
+      elMetrics.textContent = JSON.stringify(JSON.parse(session.summaryJson()), null, 2);
+      elStatus.textContent = `Loaded ${preset.label} (v${version()})`;
+    }
+
+    (async () => {
+      try {
+        await init();
+        presets = JSON.parse(listPresetsJson());
+        for (const p of presets) {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.label;
+          elPreset.appendChild(opt);
+        }
+        loadPreset(presets[0]?.id);
+        elStep.disabled = false;
+        elReset.disabled = false;
+      } catch (err) {
+        elStatus.textContent = "Initialization failed";
+        elMetrics.textContent = String(err);
+      }
+    })();
+
+    elPreset.addEventListener("change", () => loadPreset(elPreset.value));
+    elStep.addEventListener("click", () => {
+      if (!session) return;
+      const report = JSON.parse(session.step(6));
+      elMetrics.textContent = JSON.stringify(report, null, 2);
+      elStatus.textContent = `Steps: ${report.total_steps} · Max seam gap: ${(report.max_seam_gap_m * 1000).toFixed(2)} mm`;
+    });
+    elReset.addEventListener("click", () => {
+      if (!session) return;
+      session.reset();
+      elMetrics.textContent = JSON.stringify(JSON.parse(session.summaryJson()), null, 2);
+      elStatus.textContent = "Reset to arranged pre-drape state";
+    });
+  </script>
+</body>
+</html>

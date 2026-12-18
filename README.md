@@ -16,3 +16,7 @@ python3 -m http.server 8080 -d web
 ```
 
 See [`docs/wasm.md`](docs/wasm.md) for prerequisites, Node.js/Worker smoke tests, local core overrides, and third-party license notices ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+
+## Examples (`examples/`)
+
+See [`examples/README.md`](examples/README.md) for runnable examples, including baking a single-file offline HTML Studio (`node scripts/bake-standalone.mjs`), a deterministic headless Node.js `Sven` drape script, and a minimal browser integration page.

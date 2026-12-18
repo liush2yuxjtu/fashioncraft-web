@@ -1,0 +1,35 @@
+[workspace]
+
+[package]
+name = "fashioncraft-wasm"
+version = "0.2.8"
+edition = "2024"
+description = "WebAssembly bindings for FashionCraft 2D pattern drafting, sewing and 3D cloth simulation"
+license = "MIT"
+repository = "https://github.com/opopina/fashioncraft-web"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Pinned to the pure-Rust wasm32 core branch (opopina/fashioncraft#36) during review;
+# switch to `git = "https://github.com/opopina/fashioncraft.git", branch = "main"` once #36 merges.
+fashioncraft = { git = "https://github.com/liush2yuxjtu/fashioncraft.git", rev = "4d63fe1e9678a55eda3ef9174362a418400c823d", default-features = false }
+glam = { version = "0.34.1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2

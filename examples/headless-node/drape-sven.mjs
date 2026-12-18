@@ -52,7 +52,7 @@ const drafted = draftFreeSewingToFashionCraft({
 const session = wasm.DrapeSession.fromTemplate(
   JSON.stringify(drafted.template),
   bodyJson,
-  null
+  JSON.stringify({ dt: 1 / 60, iterations: 16 })
 );
 
 try {

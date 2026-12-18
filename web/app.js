@@ -617,14 +617,27 @@ function updateBodyMeasurementsUI(bm) {
 }
 
 function updateReadouts(metrics) {
-  ui.mSteps.textContent = String(metrics.total_steps);
+  const simS = Number.isFinite(metrics.sim_time_s) && metrics.total_steps > 0
+    ? ` (${metrics.sim_time_s.toFixed(2)}s)`
+    : "";
+  ui.mSteps.textContent = `${metrics.total_steps}${simS}`;
   ui.mGap.textContent = `${(metrics.max_seam_gap_m * 1000).toFixed(1)} mm`;
   ui.mMesh.textContent = `${metrics.vertices.toLocaleString()}v`;
 }
 
-function setReadyStatus() {
+function setReadyStatus(report = null) {
   if (sim.available && ui.errorBanner.hidden) {
-    ui.statusText.textContent = state.scene ? `Ready · v${state.version}` : `v${state.version}`;
+    if (!state.scene) {
+      ui.statusText.textContent = `v${state.version}`;
+      return;
+    }
+    const last = report || window.__FASHIONCRAFT_STUDIO__?.lastStep;
+    if (last && last.total_steps > 0) {
+      const tag = last.settled ? "Settled" : `Draped ${last.sim_time_s.toFixed(2)}s`;
+      ui.statusText.textContent = `${tag} · v${state.version}`;
+    } else {
+      ui.statusText.textContent = `Ready · v${state.version}`;
+    }
   }
 }
 
@@ -757,7 +770,7 @@ async function loadScene(message, prepare, autoSteps) {
     ui.statusText.textContent = message;
     const { source, json, ...view } = await prepare(bodyJson);
     const scene = await sim.load({
-      source, json, bodyJson, simOptionsJson: JSON.stringify({ iterations: 12 }),
+      source, json, bodyJson, simOptionsJson: JSON.stringify({ dt: 1 / 60, iterations: 16 }),
     });
     commitScene(scene, view);
   } catch (error) {
@@ -806,7 +819,7 @@ function specView(rawJson, importReport) {
 }
 
 function loadFashionCraftSpec(rawJson, importReport = null) {
-  return loadScene("Arranging FashionCraft pattern…", () => specView(rawJson, importReport), 10);
+  return loadScene("Arranging FashionCraft pattern…", () => specView(rawJson, importReport), 60);
 }
 
 async function withScene(type, data, apply) {

@@ -73,6 +73,8 @@ pub struct StepReport {
     pub contact_terms: usize,
     pub vertices: usize,
     pub triangles: usize,
+    pub settled: bool,
+    pub max_speed_cm_s: f64,
 }
 
 /// Curated ready-to-drape garment presets exposed to web and JS callers.
@@ -497,6 +499,9 @@ pub struct Session {
     avatar_normals: Vec<f32>,
     total_steps: u64,
     last_metrics: Option<VbdMetrics>,
+    seam_base_stiffnesses: Vec<f64>,
+    seam_ramp_mask: Vec<bool>,
+    seam_ramp_stage: usize,
 }
 
 impl Session {
@@ -571,7 +576,7 @@ impl Session {
             None => (None, None, None),
         };
         let mut separated_at_load = false;
-        let solver = match VbdSolver::new(garment.clone(), avatar.as_deref(), &state) {
+        let mut solver = match VbdSolver::new(garment.clone(), avatar.as_deref(), &state) {
             Err(error) if collider.is_some() && error.starts_with("OGC initial") => {
                 sdf_arrange::separate_for_ogc(
                     pattern,
@@ -586,6 +591,27 @@ impl Session {
                 VbdSolver::new(garment.clone(), avatar.as_deref(), &state)?
             }
             result => result?,
+        };
+
+        // Mirror core headless/atelier gentle seam stiffness ramp (0.25 -> 0.60 -> 1.00)
+        // when seams start wider than 5 cm so panels close smoothly instead of snapping the hem up.
+        let seam_base_stiffnesses: Vec<f64> = garment.seams.iter().map(|s| s.stiffness).collect();
+        let seam_ramp_mask = sdf_arrange::open_seam_mask(&garment, &state.x);
+        let final_stage = sdf_arrange::SEAM_RAMP_STAGES.len() - 1;
+        let seam_ramp_stage = if seam_ramp_mask.iter().any(|&b| b) {
+            let (stage, scale) = sdf_arrange::seam_ramp_stage(0.0, 1.0);
+            if stage < final_stage {
+                let ramped = Arc::new(sdf_arrange::scale_masked_garment_seams(
+                    &garment,
+                    &seam_base_stiffnesses,
+                    &seam_ramp_mask,
+                    scale,
+                ));
+                solver.set_garment(ramped)?;
+            }
+            stage
+        } else {
+            final_stage
         };
 
         let front_triangles = gltf_export::front_triangles(pattern, &garment);
@@ -631,6 +657,9 @@ impl Session {
             avatar_normals,
             total_steps: 0,
             last_metrics: None,
+            seam_base_stiffnesses,
+            seam_ramp_mask,
+            seam_ramp_stage,
         })
     }
 
@@ -641,12 +670,30 @@ impl Session {
             ));
         }
         let count = count as u32;
+        let final_stage = sdf_arrange::SEAM_RAMP_STAGES.len() - 1;
         let mut step_ms = 0.0;
         for _ in 0..count {
             let metrics = self.solver.step(&mut self.state, &self.settings, None)?;
             step_ms += metrics.step_ms;
             self.total_steps += 1;
             self.last_metrics = Some(metrics);
+            if self.seam_ramp_stage < final_stage {
+                let (next, scale) = sdf_arrange::seam_ramp_stage(self.state.time + 1e-9, 1.0);
+                if next > self.seam_ramp_stage {
+                    self.seam_ramp_stage = next;
+                    let updated = if next >= final_stage {
+                        self.garment.clone()
+                    } else {
+                        Arc::new(sdf_arrange::scale_masked_garment_seams(
+                            &self.garment,
+                            &self.seam_base_stiffnesses,
+                            &self.seam_ramp_mask,
+                            scale,
+                        ))
+                    };
+                    self.solver.set_garment(updated)?;
+                }
+            }
         }
         let metrics = self.last_metrics.as_ref();
         let max_seam_gap_m = self
@@ -655,6 +702,23 @@ impl Session {
             .iter()
             .map(|s| s.max_gap(&self.state.x))
             .fold(0.0_f64, f64::max);
+        let max_speed_m_s = self
+            .state
+            .v
+            .iter()
+            .map(|v| v.length())
+            .fold(0.0_f64, f64::max);
+        let rms_speed_m_s = if self.state.v.is_empty() {
+            0.0
+        } else {
+            (self.state.v.iter().map(|v| v.length_squared()).sum::<f64>()
+                / self.state.v.len() as f64)
+                .sqrt()
+        };
+        let settled = self.total_steps > 0
+            && self.seam_ramp_stage >= final_stage
+            && max_speed_m_s < agent_check::SETTLED_MAX_SPEED
+            && rms_speed_m_s < agent_check::SETTLED_RMS_SPEED;
         let report = StepReport {
             steps_executed: count,
             total_steps: self.total_steps,
@@ -666,17 +730,39 @@ impl Session {
             contact_terms: metrics.map_or(0, |m| m.contact_terms),
             vertices: self.state.x.len(),
             triangles: self.front_triangles.len(),
+            settled,
+            max_speed_cm_s: (max_speed_m_s * 1000.0).round() / 10.0,
         };
         serde_json::to_string(&report).map_err(|e| e.to_string())
     }
 
     pub fn reset(&mut self) -> Result<(), String> {
         let state = self.initial_state.clone();
-        let solver = VbdSolver::new(self.garment.clone(), self.avatar.as_deref(), &state)?;
+        let final_stage = sdf_arrange::SEAM_RAMP_STAGES.len() - 1;
+        let (seam_ramp_stage, initial_garment) = if self.seam_ramp_mask.iter().any(|&b| b) {
+            let (stage, scale) = sdf_arrange::seam_ramp_stage(0.0, 1.0);
+            if stage < final_stage {
+                (
+                    stage,
+                    Arc::new(sdf_arrange::scale_masked_garment_seams(
+                        &self.garment,
+                        &self.seam_base_stiffnesses,
+                        &self.seam_ramp_mask,
+                        scale,
+                    )),
+                )
+            } else {
+                (final_stage, self.garment.clone())
+            }
+        } else {
+            (final_stage, self.garment.clone())
+        };
+        let solver = VbdSolver::new(initial_garment, self.avatar.as_deref(), &state)?;
         self.state = state;
         self.solver = solver;
         self.total_steps = 0;
         self.last_metrics = None;
+        self.seam_ramp_stage = seam_ramp_stage;
         Ok(())
     }
 

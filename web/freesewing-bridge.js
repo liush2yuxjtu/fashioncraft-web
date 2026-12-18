@@ -4,7 +4,9 @@
 import { Aaron, Sven, Teagan } from "./vendor/freesewing.bundle.mjs";
 
 const MM_TO_M = 0.001;
-export const FREESEWING_DRAPE_STEPS = 12;
+// At dt = 1/60 s, 60 steps = 1.0 s of physical time so the 0.25 -> 0.60 -> 1.00
+// seam stiffness ramp completes (at 0.75 s) and gravity drapes the hem smoothly.
+export const FREESEWING_DRAPE_STEPS = 60;
 
 // Approximate physical fabric presets matching FashionCraft's SI material units.
 export const FABRIC_LIBRARY = {
@@ -615,7 +617,7 @@ export function draftFreeSewingToFashionCraft({
   const chosenFabric = FABRIC_LIBRARY[fabricId || meta.defaultFabric] || FABRIC_LIBRARY.jersey;
   const chosenColor = colorRgb || meta.defaultColor;
 
-  const targetEdgeM = meta.id === "aaron" ? 0.024 : 0.028;
+  const targetEdgeM = meta.id === "aaron" ? 0.02 : 0.022;
   const notice = partialDraftNotice(meta);
   const panels = [];
   const panelWraps = {};
@@ -647,7 +649,7 @@ export function draftFreeSewingToFashionCraft({
       const id = `${edge}-${side}`;
       seams.push(makeSeam(id, [boundary("bodice-front", id)], [boundary("bodice-back", id)], {
         reverseB: bodice.front.built.reversed !== bodice.back.built.reversed,
-        stiffness: edge === "shoulder" ? 320000 : 110000,
+        stiffness: edge === "shoulder" ? 180000 : 100000,
       }));
     }
   }

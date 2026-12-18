@@ -90,7 +90,7 @@ export async function advanceDrape(limit, active, step, applyStep) {
   const continuous = limit === Infinity;
   let done = 0;
   while (active() && (continuous || done < limit)) {
-    const batch = continuous ? 1 : Math.min(2, limit - done);
+    const batch = continuous ? 1 : Math.min(3, limit - done);
     const result = await step(batch);
     done += result.report.steps_executed;
     applyStep(result, done);

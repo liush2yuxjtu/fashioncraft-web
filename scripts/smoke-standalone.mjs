@@ -17,11 +17,14 @@ assert(fs.existsSync(wasmPath), `Missing source WASM binary: ${wasmPath}`);
 
 const html = fs.readFileSync(htmlPath, "utf8");
 
-// 1. Zero external or relative script/stylesheet references in document markup
+// 1. Zero external or relative script/stylesheet references in document markup (inline data: favicon allowed)
 const markupOnly = html
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => m.slice(0, m.indexOf(">") + 1) + "</script>")
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "<style></style>");
-assert(!/<link\b[^>]*\bhref=/i.test(markupOnly), "Standalone HTML must not contain external/relative <link href>");
+const nonDataLinks = [...markupOnly.matchAll(/<link\b[^>]*\bhref=["']([^"']+)["']/gi)]
+  .map((m) => m[1])
+  .filter((href) => !href.startsWith("data:"));
+assert.equal(nonDataLinks.length, 0, `Standalone HTML must not contain external/relative <link href>: ${nonDataLinks.join(", ")}`);
 assert(!/<script\b[^>]*\bsrc=/i.test(markupOnly), "Standalone HTML must not contain external/relative <script src>");
 assert(!/https?:\/\/fonts\./i.test(markupOnly), "Standalone HTML must not reference remote font CDNs");
 

@@ -19,6 +19,7 @@ FreeSewing packages
 @freesewing/plugin-transform 4.10.2
 @freesewing/sven 4.10.2
 @freesewing/teagan 4.10.2
+FreeSewing design line drawings (aaron, sven, teagan) from https://freesewing.eu/designs/ (MIT)
 
 The npm packages declare MIT. The shared license text is from the monorepo
 revision recorded by @freesewing/core@4.10.2 in npm:

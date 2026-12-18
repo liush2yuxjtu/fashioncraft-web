@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Deterministic headless Node.js example:
 // Draft a FreeSewing Sven sweatshirt on a 180 cm male MakeHuman mannequin,
-// run 12 CPU VBD+OGC drape steps, evaluate fit + comfort diagnostics, and
+// run 60 CPU VBD+OGC drape steps (1.0 s), evaluate fit + comfort diagnostics, and
 // optionally export SVG, DXF, and binary glTF (.glb).
 //
 // Prerequisites:

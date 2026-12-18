@@ -4,6 +4,7 @@
 import {
   FREESEWING_DESIGNS,
   FREESEWING_DRAPE_STEPS,
+  FREESEWING_LINEART,
   draftFreeSewingToFashionCraft,
   partialDraftNotice,
 } from "./freesewing-bridge.js";
@@ -30,6 +31,7 @@ const ui = {
   btnReset: el("btn-reset"),
   exportSelect: el("export-select"),
   fsDesign: el("fs-design"),
+  fsFlat: el("fs-flat"),
   fsDesc: el("fs-desc"),
   fsFabric: el("fs-fabric"),
   fsOptions: el("fs-options"),
@@ -789,6 +791,7 @@ async function loadFreeSewingDesign(autoDrape = true) {
   const { fsFabricId: fabricId, fsColorRgb: colorRgb } = state;
   const options = { ...state.fsOptionValues };
   ui.fsDesc.textContent = design.description;
+  if (ui.fsFlat) ui.fsFlat.innerHTML = FREESEWING_LINEART[design.id] || "";
   return loadScene("Measuring mannequin and drafting pattern…", async (bodyJson) => {
     const measurements = await sim.measureBody(bodyJson);
     const draft = draftFreeSewingToFashionCraft({ designId: design.id, bodyCm: measurements, options, fabricId, colorRgb });

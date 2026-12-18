@@ -306,6 +306,32 @@ body {
   line-height: 1.5;
 }
 
+.flat-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.flat-sketch {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  padding: 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: #fbfaf7;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flat-sketch svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .label-row {
   display: flex;
   align-items: center;

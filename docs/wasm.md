@@ -158,7 +158,7 @@ The active grade drives simulation, SVG and DXF. Editable JSON retains the base 
 and grade rules. DXF import returns 2D pieces and records unsupported DXF entities in its
 import report. Add sewing relationships in an editor before draping the imported pieces.
 
-Aaron exports omit arm and neck bindings. Sven exports omit cuffs and the waistband.
+Aaron exports omit arm and neck bindings. Sven exports use a classic unribbed hem and omit the neckband, ribbed cuffs, and ribbed waistband.
 The studio labels both as partial drape drafts and records the omissions in SVG and DXF.
 GLB export uses the fabric colors when texture files are unavailable. `summaryJson()` reports
 their IDs in `glb_omitted_assets`. The browser displays those IDs after GLB export.

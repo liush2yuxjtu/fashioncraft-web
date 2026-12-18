@@ -210,7 +210,7 @@ function testFreeSewing() {
     for (const design of FREESEWING_DESIGNS) {
       const { template, freesewingSvg } = draft({ designId: design.id, bodyCm });
       const input = JSON.stringify(template);
-      const s = fc.DrapeSession.fromTemplate(input, bodyJson, '{"iterations":12}');
+      const s = fc.DrapeSession.fromTemplate(input, bodyJson, JSON.stringify({ dt: 1 / 60, iterations: 16 }));
       try {
         const summary = JSON.parse(s.summaryJson());
         assert.deepEqual(summary.body_measurements, bodyCm);

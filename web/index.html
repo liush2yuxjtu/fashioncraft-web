@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FashionCraft Atelier</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <h1 class="wordmark">FashionCraft</h1>
+      <span class="version-label" id="status-text">Initializing WebAssembly…</span>
+    </div>
+
+    <div class="segmented" role="tablist" aria-label="Workspace layout">
+      <button type="button" class="seg-item active" data-layout="split" role="tab" aria-selected="true">Split studio</button>
+      <button type="button" class="seg-item" data-layout="stage3d" role="tab" aria-selected="false">3D drape</button>
+      <button type="button" class="seg-item" data-layout="pattern2d" role="tab" aria-selected="false">2D pattern</button>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-play" class="btn-primary" type="button" disabled>Drape</button>
+      <button id="btn-step" class="btn-ghost" type="button" disabled>+5 steps</button>
+      <button id="btn-reset" class="btn-ghost" type="button" disabled>Reset</button>
+      <select id="export-select" class="export-select" aria-label="Export pattern or 3D mesh" disabled>
+        <option value="">Export…</option>
+        <option value="glb">3D scene (.glb)</option>
+        <option value="obj">3D cloth mesh (.obj)</option>
+        <option value="fs-svg">FreeSewing pattern (.svg)</option>
+        <option value="svg">FashionCraft layout (.svg)</option>
+        <option value="dxf">Apparel CAD (.dxf)</option>
+        <option value="json">Garment template (.json)</option>
+      </select>
+    </div>
+  </header>
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+  <div id="notice-banner" class="notice-banner" role="status" hidden></div>
+
+  <main class="atelier" id="atelier" data-layout="split">
+    <aside class="inspector" aria-label="Pattern and simulation controls">
+      <div class="tab-bar" role="tablist" aria-label="Inspector section">
+        <button type="button" class="tab active" data-tab="freesewing" role="tab" aria-selected="true">FreeSewing</button>
+        <button type="button" class="tab" data-tab="spec" role="tab" aria-selected="false">FashionCraft</button>
+        <button type="button" class="tab" data-tab="body" role="tab" aria-selected="false">Mannequin</button>
+      </div>
+
+      <section class="inspector-pane" id="pane-freesewing">
+        <div class="field-group">
+          <label class="field-label" for="fs-design">Pattern block</label>
+          <select id="fs-design" class="control-select" disabled></select>
+          <p class="field-note" id="fs-desc"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="fs-fabric">Fabric cloth</label>
+          <select id="fs-fabric" class="control-select" disabled>
+            <option value="jersey">Cotton-blend jersey (187 gsm)</option>
+            <option value="rib_knit">Fine rib-knit cotton (210 gsm)</option>
+            <option value="french_terry">Heavy French terry (310 gsm)</option>
+          </select>
+          <div class="swatch-row" id="swatch-row" role="radiogroup" aria-label="Fabric color"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <h2 class="group-heading">Pattern adjustments</h2>
+          <div id="fs-options" class="slider-stack"></div>
+        </div>
+      </section>
+
+      <section class="inspector-pane" id="pane-spec" hidden>
+        <div class="field-group">
+          <label class="field-label" for="fc-preset">Garment specification</label>
+          <select id="fc-preset" class="control-select" disabled></select>
+          <p class="field-note" id="fc-desc"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group grow">
+          <div class="label-row">
+            <label class="field-label" for="spec-editor">Specification JSON</label>
+            <button id="btn-import" class="text-action" type="button" disabled>Import file</button>
+            <input id="file-import" type="file" accept=".json,.dxf" hidden />
+          </div>
+          <textarea id="spec-editor" class="code-input" spellcheck="false"></textarea>
+          <button id="btn-apply-spec" class="btn-secondary" type="button" disabled>Draft and arrange</button>
+        </div>
+      </section>
+
+      <section class="inspector-pane" id="pane-body" hidden>
+        <div class="field-group">
+          <label class="switch-row">
+            <input id="chk-use-avatar" type="checkbox" checked />
+            <span>Drape on MakeHuman mannequin</span>
+          </label>
+        </div>
+
+        <div class="slider-stack">
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="rng-gender">Body silhouette (female to male)</label>
+              <span id="val-gender" class="num">0.00</span>
+            </div>
+            <input id="rng-gender" type="range" min="0" max="1" step="0.05" value="0" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="rng-height">Height</label>
+              <span id="val-height" class="num">168 cm</span>
+            </div>
+            <input id="rng-height" type="range" min="152" max="192" step="1" value="168" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="rng-weight">Weight</label>
+              <span id="val-weight" class="num">0.50</span>
+            </div>
+            <input id="rng-weight" type="range" min="0" max="1" step="0.05" value="0.5" />
+          </div>
+        </div>
+
+        <button id="btn-apply-body" class="btn-secondary" type="button" disabled>Rebuild pattern for body</button>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <h2 class="group-heading">Measured landmarks</h2>
+          <dl class="spec-table">
+            <dt>Height</dt><dd id="bm-height" class="num">--</dd>
+            <dt>Bust / chest</dt><dd id="bm-bust" class="num">--</dd>
+            <dt>Waist</dt><dd id="bm-waist" class="num">--</dd>
+            <dt>Hips</dt><dd id="bm-hip" class="num">--</dd>
+            <dt>Arm length</dt><dd id="bm-arm" class="num">--</dd>
+          </dl>
+        </div>
+      </section>
+
+      <footer class="inspector-footer">
+        <div class="readout-grid">
+          <div>
+            <span class="readout-label">Seam gap</span>
+            <strong class="readout-value num" id="m-gap">--</strong>
+          </div>
+          <div>
+            <span class="readout-label">Steps</span>
+            <strong class="readout-value num" id="m-steps">0</strong>
+          </div>
+          <div>
+            <span class="readout-label">Mesh</span>
+            <strong class="readout-value num" id="m-mesh">--</strong>
+          </div>
+        </div>
+        <details class="diag-disclosure">
+          <summary>Fit diagnostics</summary>
+          <div class="diag-actions">
+            <button id="btn-check" class="text-action" type="button" disabled>Run fit check</button>
+            <button id="btn-comfort" class="text-action" type="button" disabled>Run comfort check</button>
+          </div>
+          <pre id="diag-output" class="diag-pre">Pattern ready.</pre>
+        </details>
+      </footer>
+    </aside>
+
+    <section class="stage-3d" aria-label="3D garment drape stage">
+      <canvas id="gl-canvas"></canvas>
+
+      <div class="stage-bar">
+        <label class="stage-toggle"><input id="chk-avatar-vis" type="checkbox" checked /> Mannequin</label>
+        <label class="stage-toggle"><input id="chk-wireframe" type="checkbox" /> Mesh</label>
+        <button id="btn-frame" class="stage-btn" type="button" disabled>Reset camera</button>
+      </div>
+
+      <div class="stage-hint" id="stage-hint">Drag to orbit · Scroll to zoom</div>
+      <div class="progress-rail" id="progress-rail" hidden>
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="stage-2d" aria-label="2D technical sewing pattern">
+      <div class="stage-2d-head">
+        <h2 class="pattern-title" id="pattern-title">Technical pattern</h2>
+        <div class="pattern-meta" id="pattern-meta">FreeSewing.js (MIT) · Millimetre scale</div>
+      </div>
+      <div class="svg-canvas" id="svg-preview"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

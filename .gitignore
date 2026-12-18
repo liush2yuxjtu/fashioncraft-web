@@ -3,3 +3,10 @@ dist-site/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Generated WebAssembly artifacts
+wasm/target/
+web/pkg/
+web/pkg-node/
+web/pkg-bundler/
+web/vendor/freesewing/node_modules/
